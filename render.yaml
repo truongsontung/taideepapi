@@ -1,1 +1,16 @@
-
+services:
+  - type: web
+    name: deepapi
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: API_KEY
+        sync: false
+      - key: DEEPSEEK_EMAIL
+        sync: false
+      - key: DEEPSEEK_PASSWORD
+        sync: false
+      - key: DEEPSEEK_ACCOUNTS
+        sync: false
